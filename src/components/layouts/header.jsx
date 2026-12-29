@@ -87,7 +87,7 @@ export function Header() {
                     <User size={20} className="text-gray-500 group-hover:text-blue-600 transition-colors" />
                   </div>
                   <p className="text-gray-700 group-hover:text-blue-900 transition-colors font-medium text-lg">
-                    Se connecter
+                    
                   </p>
                 </NavLink>
               )}
