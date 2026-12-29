@@ -84,7 +84,7 @@ export function SearchBar({ mobile = false, onSearch }) {
   const base = mobile ? 'flex items-center gap-2' : 'hidden md:flex items-center gap-2';
   const containerClass = `relative ${base}`;
   const inputContainerClass = `flex items-center gap-2 border border-green-600 bg-green-100 rounded-full px-4 py-2 hover:bg-gray-200 transition-all duration-300 w-full`;
-  const inputClass = mobile ? 'bg-transparent text-green-700 border-none outline-none text-sm w-full' : 'bg-transparent text-green-700 border-none outline-none text-sm w-48 focus:w-64 transition-all duration-300';
+  const inputClass = mobile ? 'bg-transparent text-green-700 border-none outline-none text-sm w-full' : 'bg-transparent text-green-700 border-none outline-none text-sm w-64 focus:w-66 transition-all duration-300';
 
   return (
     <div className={containerClass} ref={searchRef}>
