@@ -51,7 +51,7 @@ export function Header() {
               {!isAdminAuthenticated && (
                 <NavLink to="/favorites" className="relative group flex items-center gap-2">
                   <p className="text-gray-700 group-hover:text-blue-900 transition-colors font-medium text-lg">
-                    Mes Favoris
+                    Favoris
                   </p>
                   <div className="relative">
                     <Heart className="w-6 h-6 text-red-500 group-hover:scale-110 transition-transform" /> 
