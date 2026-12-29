@@ -84,7 +84,7 @@ export function Header() {
               ) : (
                 <NavLink to="/login" className="flex items-center gap-2 group">
                   <div className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center group-hover:bg-blue-50 transition-colors">
-                    <User size={20} className="text-gray-500 group-hover:text-blue-600 transition-colors" />
+                    <User size={20} className=" group-hover:text-blue-600 transition-colors" />
                   </div>
                   <p className="text-gray-700 group-hover:text-blue-900 transition-colors font-medium text-lg">
                     
