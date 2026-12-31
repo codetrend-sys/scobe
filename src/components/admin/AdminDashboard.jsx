@@ -95,12 +95,39 @@ export default function AdminDashboard() {
       const timestamp = Date.now();
       const fileName = `${timestamp}-${file.name}`;
       const path = `images/${activeTab}/${fileName}`;
+      const isJwtExpiredError = (err) => {
+        const msg = String(err?.message || '').toLowerCase();
+        const status = Number(err?.statusCode ?? err?.status);
+        return (
+          status === 401 ||
+          msg.includes('exp" claim') ||
+          msg.includes('jwt expired') ||
+          msg.includes('invalid jwt') ||
+          (msg.includes('token') && msg.includes('expired'))
+        );
+      };
 
-      const { data, error } = await supabase.storage
+      const uploadFile = () => supabase.storage
         .from('scobe-images')
         .upload(path, file);
 
-      if (error) throw error;
+      let { error } = await uploadFile();
+
+      // Si le JWT a expiré (ex: onglet ouvert > 1h ou veille), rafraîchir la session et réessayer une fois
+      if (error && isJwtExpiredError(error)) {
+        const { data: refreshData, error: refreshError } = await supabase.auth.refreshSession();
+        if (refreshError || !refreshData?.session) {
+          throw new Error('Session expirée, veuillez vous reconnecter.');
+        }
+        ({ error } = await uploadFile());
+      }
+
+      if (error) {
+        if (isJwtExpiredError(error)) {
+          throw new Error('Session expirée, veuillez vous reconnecter.');
+        }
+        throw error;
+      }
 
       // Récupérer l'URL publique
       const { data: { publicUrl } } = supabase.storage
